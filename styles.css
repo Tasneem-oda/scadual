@@ -1,0 +1,169 @@
+/*
+ * أنيق
+ * محايد الألوان
+ * حديث
+ * تفاعلي
+ */
+:root {
+  --primary-color: #4CAF50;
+  --secondary-color: #e0e0e0;
+  --tertiary-color: #f5f5f5;
+  --text-color: #333;
+  --text-light-color: #fff;
+  --border-color: #ddd;
+  --hover-color: #f0f0f0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--tertiary-color);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: var(--text-color);
+}
+
+.calendar {
+  width: 100%;
+  max-width: 500px;
+  background-color: var(--text-light-color);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+#monthYear {
+  font-size: 1.8em;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.header button {
+  background-color: var(--primary-color);
+  color: var(--text-light-color);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.header button:hover {
+  background-color: #45a049;
+}
+
+.calendar-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.day {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-size: 1.1em;
+}
+
+.day:hover {
+  background-color: var(--hover-color);
+  transform: scale(1.05);
+}
+
+.day.selected {
+  background-color: var(--secondary-color);
+  border: 2px solid var(--primary-color);
+  font-weight: bold;
+}
+
+.day.event {
+  background-color: #ffcccb; /* لون فاتح للشعور بالحدث */
+  color: var(--text-color);
+  font-weight: bold;
+  position: relative;
+}
+
+.day.event::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+
+.input-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#eventInput {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+#saveBtn {
+  background-color: var(--primary-color);
+  color: var(--text-light-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 1em;
+}
+
+#saveBtn:hover {
+  background-color: #45a049;
+}
+
+/* نمط للأيام الفارغة في التقويم */
+.day:empty {
+  background-color: transparent;
+  border: none;
+  cursor: default;
+}
+
+/* استجابة التصميم للشاشات الصغيرة */
+@media (max-width: 600px) {
+  .calendar {
+    padding: 15px;
+  }
+  
+  #monthYear {
+    font-size: 1.5em;
+  }
+  
+  .day {
+    height: 40px;
+    font-size: 1em;
+  }
+  
+  .input-container {
+    flex-direction: column;
+  }
+}
